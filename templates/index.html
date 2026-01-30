@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catch the Cookie</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="gameContainer">
+    <h1>The Cookie Hunt!</h1>
+    <p>Score: <span id="score">0</span></p>
+
+    <button id="pauseBtn" onclick="togglePause()" style="display:none;">⏸ Pause</button>
+
+    <!-- Falling Item -->
+    <div id="fallingItem" style="display:none;">🍪</div>
+
+    <!-- Player -->
+    <div id="milk" style="display:none;">🥛</div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" style="display:none;">
+        <p>💥 Better Luck Next Time!</p>
+        <div id="gameOverButtons">
+            <button onclick="restartGame()">Play Again</button>
+            <button onclick="goToStart()">Back to Start</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const fallingItem = document.getElementById("fallingItem");
+const milk = document.getElementById("milk");
+const scoreText = document.getElementById("score");
+const gameOverText = document.getElementById("gameOver");
+const pauseBtn = document.getElementById("pauseBtn");
+
+let topPos = 0;
+let speed = 18;
+let fallInterval = null;
+let gameRunning = false;
+let isPaused = false;
+let itemCaught = false;
+let score = 0;
+
+// 🎲 Items config
+const items = [
+    { emoji: "🍪", points: 1, type: "normal" },
+    { emoji: "🍪", points: 20, type: "golden" },
+    { emoji: "🍕", points: -5, type: "trap" },
+    { emoji: "🥪", points: -5, type: "trap" },
+    { emoji: "🍔", points: -5, type: "trap" },
+    { emoji: "💣", points: -5, type: "bomb" }
+];
+
+let currentItem = items[0];
+
+// 🥛 Milk movement
+let milkX = window.innerWidth / 2;
+milk.style.left = milkX + "px";
+
+document.addEventListener("mousemove", (e) => {
+    if (!gameRunning) return;
+    milkX = e.clientX - milk.offsetWidth / 2;
+    milk.style.left = milkX + "px";
+});
+
+// 🎲 Spawn random item
+function spawnItem() {
+    let chance = Math.random();
+    if (chance < 0.05) {
+    currentItem = items[5]; // 💣 bomb
+    fallingItem.classList.remove("golden");
+    } else if (chance < 0.1) {
+        currentItem = items[1]; // golden cookie
+        fallingItem.classList.add("golden");
+    } else if (chance < 0.4) {
+        currentItem = items[Math.floor(Math.random() * 3) + 2]; // traps
+        fallingItem.classList.remove("golden");
+    } else {
+        currentItem = items[0]; // normal cookie
+        fallingItem.classList.remove("golden");
+    }
+
+    fallingItem.innerText = currentItem.emoji;
+}
+
+// ================= GAME LOOP =================
+function startFalling() {
+    if (fallInterval) return;
+
+    fallInterval = setInterval(() => {
+        if (!gameRunning || isPaused) return;
+
+        topPos += speed;
+        fallingItem.style.top = topPos + "px";
+
+        if (topPos >= window.innerHeight - 60) {
+            // 🍪 Only cookie causes game over if missed
+            if (currentItem.type === "normal" || currentItem.type === "golden") {
+                endGame();
+                return;
+            }
+            // ❌ Bad items can be missed safely
+            resetItem();
+            return;
+        }
+
+    if (!itemCaught) {
+        const itemRect = fallingItem.getBoundingClientRect();
+        const milkRect = milk.getBoundingClientRect();
+
+        if (!(itemRect.right < milkRect.left ||
+            itemRect.left > milkRect.right ||
+            itemRect.bottom < milkRect.top ||
+            itemRect.top > milkRect.bottom)) {
+
+            itemCaught = true;
+
+        // 💣 BOMB — instant game over
+            if (currentItem.type === "bomb") {
+                endGame();
+                return;
+            }
+
+        // 🧮 Score update
+            score += currentItem.points;
+            score = Math.max(0, score);
+            scoreText.innerText = score;
+
+        // ✨ Visual feedback
+            if (currentItem.points > 0) {
+                showPlus(itemRect.left, itemRect.top, `+${currentItem.points}`);
+                showSplash(milkRect.left, milkRect.top);
+            } else {
+                showPlus(itemRect.left, itemRect.top, "-5", "red");
+            }
+
+            resetItem();
+        }   
+    }
+
+    }, 20);
+}
+
+// ================= CONTROLS =================
+function startGame() {
+    score = 0;
+    scoreText.innerText = "0";
+
+    fallingItem.style.display = "block";
+    milk.style.display = "block";
+    pauseBtn.style.display = "inline-block";
+    gameOverText.style.display = "none";
+
+    gameRunning = true;
+    isPaused = false;
+    pauseBtn.innerText = "⏸ Pause";
+
+    resetItem();
+    startFalling();
+}
+
+function restartGame() {
+    clearInterval(fallInterval);
+    fallInterval = null;
+    startGame();
+}
+
+function goToStart() {
+    window.location.href = "/";
+}
+
+function togglePause() {
+    isPaused = !isPaused;
+    pauseBtn.innerText = isPaused ? "▶ Resume" : "⏸ Pause";
+}
+
+// ================= HELPERS =================
+function resetItem() {
+    topPos = 0;
+    fallingItem.style.top = "0px";
+    fallingItem.style.left = Math.random() * (window.innerWidth - 80) + "px";
+    spawnItem();
+    itemCaught = false;
+}
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(fallInterval);
+    fallInterval = null;
+
+    fallingItem.style.display = "none";
+    milk.style.display = "none";
+    pauseBtn.style.display = "none";
+    gameOverText.style.display = "flex";
+}
+
+// ✨ Score animation
+function showPlus(x, y, text, color = "rgb(36,210,76)") {
+    const el = document.createElement("div");
+    el.className = "plusOne";
+    el.innerText = text;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.style.color = color;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+}
+
+// 💦 Splash
+function showSplash(x, y) {
+    const splash = document.createElement("div");
+    splash.className = "splash";
+    splash.innerText = "💦";
+    splash.style.left = x + "px";
+    splash.style.top = y + "px";
+    document.body.appendChild(splash);
+    setTimeout(() => splash.remove(), 500);
+}
+
+// 🚀 Auto start
+window.onload = startGame;
+</script>
+
+</body>
+</html>

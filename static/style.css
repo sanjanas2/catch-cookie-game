@@ -1,0 +1,192 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: url('/static/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    text-align: center;
+}
+
+#gameContainer h1 {
+    margin-top: 20px;
+    color: #bd8213;
+    text-shadow: 2px 2px 5px #000;
+}
+
+#gameContainer p {
+    font-size: 22px;
+    color: #b9720d;
+    text-shadow: 1px 1px 3px #000;
+}
+
+#cookie {
+    font-size: 80px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+#milk {
+    font-size: 80px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.plusOne {
+    position: absolute;
+    font-size: 30px;
+    color: rgb(36, 210, 76);
+    font-weight: bold;
+    animation: floatUp 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.splash {
+    position: absolute;
+    font-size: 50px;
+    animation: splashAnim 0.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 15;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+@keyframes splashAnim {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* Game over overlay */
+#gameOver {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    color: #bd1717;
+    font-size: 48px;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1000;
+    flex-direction: column;
+    display: flex;
+}
+
+#startScreen, #gameOver {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgb(179, 131, 29);
+}
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #c98b1f;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.start-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.start-btn {
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #c98b1f;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* ✨ hover effect */
+.start-btn:hover {
+    background-color: #e0a93a;
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#gameOverButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;              /* space between buttons */
+    align-items: center;
+    margin-top: 20px;
+}
+
+#gameOverButtons button {
+    width: 200px;           /* equal width */
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #c98b1f;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#gameOverButtons button:hover {
+    background-color: #e0a93a;
+    transform: scale(1.03);
+}
+#gameOverButtons button:first-child {
+    background-color: #f0b429;
+}
+
+.start-page {
+    background:
+        linear-gradient(
+            rgba(223, 202, 166, 0.966),
+            rgba(199, 120, 16, 0.624)
+        ),
+        url("/static/startpgbg.jpg") center/cover no-repeat;
+}
+
+#fallingItem {
+    font-size: 80px;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.golden {
+    filter: drop-shadow(0 0 15px rgba(243, 207, 6, 0.961));
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+
