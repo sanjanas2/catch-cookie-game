@@ -37,7 +37,7 @@ const gameOverText = document.getElementById("gameOver");
 const pauseBtn = document.getElementById("pauseBtn");
 
 let topPos = 0;
-let speed = 18;
+let speed = 15;
 let fallInterval = null;
 let gameRunning = false;
 let isPaused = false;
@@ -47,7 +47,7 @@ let score = 0;
 // 🎲 Items config
 const items = [
     { emoji: "🍪", points: 1, type: "normal" },
-    { emoji: "🍪", points: 20, type: "golden" },
+    { emoji: "🍪", points: 15, type: "golden" },
     { emoji: "🍕", points: -5, type: "trap" },
     { emoji: "🥪", points: -5, type: "trap" },
     { emoji: "🍔", points: -5, type: "trap" },
