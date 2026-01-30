@@ -29,7 +29,7 @@ body {
 }
 
 #milk {
-    font-size: 80px;
+    font-size: clamp(48px, 14vw, 90px);
     position: absolute;
     bottom: 20px;
     left: 50%;
@@ -173,7 +173,7 @@ button {
 }
 
 #fallingItem {
-    font-size: 80px;
+    font-size: clamp(48px, 12vw, 80px);
     position: absolute;
     top: 0;
     z-index: 10;
@@ -189,4 +189,7 @@ button {
     to { transform: scale(1.1); }
 }
 
+#fallingItem, #milk {
+    max-width: 90vw;
+}
 

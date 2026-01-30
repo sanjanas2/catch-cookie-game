@@ -3,6 +3,7 @@
 <head>
     <title>Catch the Cookie</title>
     <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
 
@@ -56,14 +57,22 @@ const items = [
 let currentItem = items[0];
 
 // 🥛 Milk movement
-let milkX = window.innerWidth / 2;
-milk.style.left = milkX + "px";
-
-document.addEventListener("mousemove", (e) => {
+function moveMilk(clientX) {
     if (!gameRunning) return;
-    milkX = e.clientX - milk.offsetWidth / 2;
+    milkX = clientX - milk.offsetWidth / 2;
     milk.style.left = milkX + "px";
+}
+
+// Desktop
+document.addEventListener("mousemove", (e) => {
+    moveMilk(e.clientX);
 });
+
+// Mobile
+document.addEventListener("touchmove", (e) => {
+    moveMilk(e.touches[0].clientX);
+}, { passive: true });
+
 
 // 🎲 Spawn random item
 function spawnItem() {
