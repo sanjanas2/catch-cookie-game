@@ -14,6 +14,11 @@ def game():
     score = 0   # reset score when new game starts
     return render_template("index.html")
 
+@app.route("/instructions")
+def instructions():
+    return render_template("instructions.html")
+    
+
 @app.route("/click")
 def click():
     global score

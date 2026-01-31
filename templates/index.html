@@ -21,7 +21,10 @@
 
     <!-- Game Over Screen -->
     <div id="gameOver" style="display:none;">
-        <p>💥 Better Luck Next Time!</p>
+        <p id="gameOverTitle">💥 Game Over</p>
+        <p id="finalScore"></p>
+        <p id="highScoreText" style="display:none;">🏆 NEW HIGH SCORE!</p>
+
         <div id="gameOverButtons">
             <button onclick="restartGame()">Play Again</button>
             <button onclick="goToStart()">Back to Start</button>
@@ -30,6 +33,8 @@
 </div>
 
 <script>
+const finalScoreText = document.getElementById("finalScore");
+const highScoreText = document.getElementById("highScoreText");
 const fallingItem = document.getElementById("fallingItem");
 const milk = document.getElementById("milk");
 const scoreText = document.getElementById("score");
@@ -202,6 +207,20 @@ function endGame() {
     fallingItem.style.display = "none";
     milk.style.display = "none";
     pauseBtn.style.display = "none";
+
+    // 🏆 High score logic
+    let highScore = localStorage.getItem("highScore");
+    highScore = highScore ? parseInt(highScore) : 0;
+
+    finalScoreText.innerText = `Your Score: ${score}`;
+
+    if (score > highScore) {
+        localStorage.setItem("highScore", score);
+        highScoreText.style.display = "block";
+    } else {
+        highScoreText.style.display = "none";
+    }
+
     gameOverText.style.display = "flex";
 }
 
